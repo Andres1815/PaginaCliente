@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cliente - Restaurante Gratitude</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+        .btn-primary{
+             background-color: var(--verde-medio) ;
+        border-color: var(--verde-medio);
+        }
+    </style>
+  
+  </head>
+  <body>
+    <!-- Main Content -->
+    <div class="header">
+      <div class="d-flex align-items-center gap-3">
+        <button
+  class="btn btn-link text-decoration-none p-0"
+  data-section="dashboard"
+  data-section-title="Mi Dashboard"
+  id="backToDashboard"
+  title="Volver al Dashboard"
+>
+  <i class="fas fa-home text-success fs-4"></i>
+</button>
+        <h2 id="sectionTitle">Mi Dashboard</h2>
+      </div>
+      <div class="header-actions">
+        <div class="search-box">
+          <i class="fas fa-search" aria-hidden="true"></i>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Buscar productos..."
+            id="searchInput"
+            aria-label="Buscar productos"
+          />
+        </div>
+        <a href="Tienda.html" class="btn btn-primary">
+  <i class="fas fa-shopping-cart me-2" aria-hidden="true"></i>
+  Carrito
+  <div class="modal fade" id="loginModal" tabindex="-1">
+  <span class="badge bg-light text-dark ms-2" id="cartCount">0</span>
+   </div>
+</a>
+
+<!-- Mueve el modal fuera del enlace -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+  <!-- Contenido del modal -->
+</div>
+
+        <div
+          class="user-profile"
+          id="userProfile"
+          role="button"
+          tabindex="0"
+          aria-expanded="false"
+        >
+          <div class="user-avatar">JD</div>
+          <div class="user-name">Juan Díaz</div>
+          <i class="fas fa-chevron-down ms-2" aria-hidden="true"></i>
+          <div class="user-dropdown" id="userDropdown">
+            <a href="#" data-section="profile"
+              ><i class="fas fa-user" aria-hidden="true"></i> Mi Perfil</a
+            >
+            <a href="#" data-section="favorites"
+              ><i class="fas fa-heart" aria-hidden="true"></i> Mis Favoritos</a
+            >
+            <a href="#"
+              ><i class="fas fa-cog" aria-hidden="true"></i> Configuración</a
+            >
+            <a href="#"
+              ><i class="fas fa-bell" aria-hidden="true"></i> Notificaciones</a
+            >
+            <div class="dropdown-divider"></div>
+            <a href="#"
+              ><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Cerrar
+              Sesión</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboardSection" class="section-content active">
+      <div class="row g-4 mb-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="card stats-card">
+            <i class="fas fa-shopping-bag"></i>
+            <p>Pedidos Realizados</p>
+            <h3>12</h3>
+            <small class="text-muted">Este mes</small>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card stats-card">
+            <i class="fas fa-star"></i>
+            <p>Puntos Acumulados</p>
+            <h3>245</h3>
+            <small class="text-muted">Canjeables por descuentos</small>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card stats-card">
+            <i class="fas fa-heart"></i>
+            <p>Favoritos</p>
+            <h3 id="favoritesCount">0</h3>
+            <small class="text-muted">Productos guardados</small>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="card stats-card">
+            <i class="fas fa-calendar-check"></i>
+            <p>Reservas Activas</p>
+            <h3>2</h3>
+            <small class="text-muted">Próximas visitas</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card p-4">
+            <h5 class="mb-3">Acciones Rápidas</h5>
+            <div class="d-flex flex-wrap gap-3">
+              <button class="btn btn-primary" data-section="products">
+                <i class="fas fa-utensils me-2"></i>Explorar Productos
+              </button>
+              <button
+                class="btn btn-outline-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#reserveModal"
+              >
+                <i class="fas fa-calendar-alt me-2"></i>Reservar Mesa
+              </button>
+              <button class="btn btn-outline-primary" data-section="orders">
+                <i class="fas fa-history me-2"></i>Ver Historial de Pedidos
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="card p-4">
+            <h5 class="mb-3">Pedidos Recientes</h5>
+            <div class="order-card">
+              <div
+                class="d-flex justify-content-between align-items-start mb-2"
+              >
+                <div>
+                  <h6>Pedido #ORD-0012</h6>
+                  <p class="text-muted mb-1">
+                    Tarta de fresa, Helado artesano, Café gourmet
+                  </p>
+                  <small class="text-muted"
+                    >Realizado: 18 Oct, 2025 - 14:30</small
+                  >
+                </div>
+                <span class="order-status status-delivered">Entregado</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold">$18.49</span>
+                <button class="btn btn-sm btn-outline-primary">
+                  Ver Detalles
+                </button>
+              </div>
+            </div>
+            <div class="order-card">
+              <div
+                class="d-flex justify-content-between align-items-start mb-2"
+              >
+                <div>
+                  <h6>Pedido #ORD-0011</h6>
+                  <p class="text-muted mb-1">Box ejecutivo, Sorbete de limón</p>
+                  <small class="text-muted"
+                    >Realizado: 15 Oct, 2025 - 12:15</small
+                  >
+                </div>
+                <span class="order-status status-pending">En preparación</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold">$16.00</span>
+                <button class="btn btn-sm btn-outline-primary">
+                  Ver Detalles
+                </button>
+              </div>
+            </div>
+            <div class="text-center mt-3">
+              <button class="btn btn-outline-primary" data-section="orders">
+                Ver todos los pedidos
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card p-4">
+            <h5 class="mb-3">Próximas Reservas</h5>
+            <div class="mb-3 p-3 border rounded">
+              <div
+                class="d-flex justify-content-between align-items-start mb-2"
+              >
+                <h6>Mesa para 4 personas</h6>
+                <span class="badge bg-success">Confirmada</span>
+              </div>
+              <p class="mb-1">
+                <i class="fas fa-calendar me-2"></i>Viernes, 25 Oct 2025
+              </p>
+              <p class="mb-0"><i class="fas fa-clock me-2"></i>20:00</p>
+            </div>
+            <div class="p-3 border rounded">
+              <div
+                class="d-flex justify-content-between align-items-start mb-2"
+              >
+                <h6>Mesa para 2 personas</h6>
+                <span class="badge bg-warning text-dark">Por confirmar</span>
+              </div>
+              <p class="mb-1">
+                <i class="fas fa-calendar me-2"></i>Domingo, 27 Oct 2025
+              </p>
+              <p class="mb-0"><i class="fas fa-clock me-2"></i>14:30</p>
+            </div>
+            <div class="text-center mt-3">
+              <button
+                class="btn btn-outline-primary"
+                data-section="reservations"
+              >
+                Gestionar reservas
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Section -->
+    <div id="productsSection" class="section-content">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>Nuestros Productos</h3>
+        <div class="d-flex gap-2 align-items-center">
+          <select class="form-select w-auto" id="categoryFilter">
+            <option value="all">Todas las categorías</option>
+            <option value="Repostería">Repostería</option>
+            <option value="Heladería">Heladería</option>
+            <option value="Panadería">Panadería</option>
+            <option value="Gourmet">Gourmet</option>
+            <option value="Ejecutivos">Ejecutivos</option>
+          </select>
+          <select class="form-select w-auto" id="sortSelect">
+            <option value="default">Ordenar por: Relevancia</option>
+            <option value="price-asc">Precio: menor a mayor</option>
+            <option value="price-desc">Precio: mayor a menor</option>
+          </select>
+        </div>
+      </div>
+      <div class="row g-4" id="productsGrid">
+        <!-- Products loaded by JS -->
+      </div>
+    </div>
+
+    <!-- Orders Section -->
+    <div id="ordersSection" class="section-content">
+      <h3 class="mb-4">Mis Pedidos</h3>
+      <div class="card p-4">
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>ID Pedido</th>
+                <th>Fecha</th>
+                <th>Productos</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#ORD-0012</td>
+                <td>18 Oct, 2025</td>
+                <td>Tarta de fresa, Helado artesano, Café gourmet</td>
+                <td>$18.49</td>
+                <td>
+                  <span class="order-status status-delivered">Entregado</span>
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary me-1">
+                    Ver
+                  </button>
+                  <button class="btn btn-sm btn-outline-success">
+                    Repetir
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>#ORD-0011</td>
+                <td>15 Oct, 2025</td>
+                <td>Box ejecutivo, Sorbete de limón</td>
+                <td>$16.00</td>
+                <td>
+                  <span class="order-status status-pending"
+                    >En preparación</span
+                  >
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary me-1">
+                    Ver
+                  </button>
+                  <button class="btn btn-sm btn-outline-warning">
+                    Seguimiento
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>#ORD-0010</td>
+                <td>10 Oct, 2025</td>
+                <td>Macarons (6 unidades), Pan campesino</td>
+                <td>$11.25</td>
+                <td>
+                  <span class="order-status status-delivered">Entregado</span>
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary me-1">
+                    Ver
+                  </button>
+                  <button class="btn btn-sm btn-outline-success">
+                    Repetir
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reservations Section -->
+    <div id="reservationsSection" class="section-content">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>Mis Reservas</h3>
+        <button
+          class="btn btn-primary"
+          data-bs-toggle="modal"
+          data-bs-target="#reserveModal"
+        >
+          <i class="fas fa-plus me-2"></i>Nueva Reserva
+        </button>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card p-4 h-100">
+            <h5 class="mb-3">Reservas Activas</h5>
+            <div class="mb-3 p-3 border rounded">
+              <div
+                class="d-flex justify-content-between align-items-start mb-2"
+              >
+                <h6>Mesa para 4 personas</h6>
+                <span class="badge bg-success">Confirmada</span>
+              </div>
+              <p class="mb-1">
+                <i class="fas fa-calendar me-2"></i>Viernes, 25 Oct 2025
+              </p>
+              <p class="mb-1"><i class="fas fa-clock me-2"></i>20:00</p>
+              <p class="mb-2">
+                <i class="fas fa-user me-2"></i>Juan Díaz + 3 invitados
+              </p>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-primary">
+                  Modificar
+                </button>
+                <button class="btn btn-sm btn-outline-danger">Cancelar</button>
+              </div>
+            </div>
+            <div class="p-3 border rounded">
+              <div
+                class="d-flex justify-content-between align-items-start mb-2"
+              >
+                <h6>Mesa para 2 personas</h6>
+                <span class="badge bg-warning text-dark">Por confirmar</span>
+              </div>
+              <p class="mb-1">
+                <i class="fas fa-calendar me-2"></i>Domingo, 27 Oct 2025
+              </p>
+              <p class="mb-1"><i class="fas fa-clock me-2"></i>14:30</p>
+              <p class="mb-2">
+                <i class="fas fa-user me-2"></i>Juan Díaz + 1 invitado
+              </p>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-primary">
+                  Modificar
+                </button>
+                <button class="btn btn-sm btn-outline-danger">Cancelar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card p-4 h-100">
+            <h5 class="mb-3">Historial de Reservas</h5>
+            <div class="mb-3 p-3 border rounded">
+              <div
+                class="d-flex justify-content-between align-items-start mb-2"
+              >
+                <h6>Mesa para 2 personas</h6>
+                <span class="badge bg-secondary">Completada</span>
+              </div>
+              <p class="mb-1">
+                <i class="fas fa-calendar me-2"></i>Viernes, 11 Oct 2025
+              </p>
+              <p class="mb-0"><i class="fas fa-clock me-2"></i>19:00</p>
+            </div>
+            <div class="p-3 border rounded">
+              <div
+                class="d-flex justify-content-between align-items-start mb-2"
+              >
+                <h6>Mesa para 6 personas</h6>
+                <span class="badge bg-secondary">Completada</span>
+              </div>
+              <p class="mb-1">
+                <i class="fas fa-calendar me-2"></i>Sábado, 5 Oct 2025
+              </p>
+              <p class="mb-0"><i class="fas fa-clock me-2"></i>21:30</p>
+            </div>
+            <div class="p-3 border rounded">
+              <div
+                class="d-flex justify-content-between align-items-start mb-2"
+              >
+                <h6>Mesa para 4 personas</h6>
+                <span class="badge bg-danger">Cancelada</span>
+              </div>
+              <p class="mb-1">
+                <i class="fas fa-calendar me-2"></i>Martes, 1 Oct 2025
+              </p>
+              <p class="mb-0"><i class="fas fa-clock me-2"></i>13:00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Favorites Section -->
+    <div id="favoritesSection" class="section-content">
+      <h3 class="mb-4">Mis Favoritos</h3>
+      <div class="row g-4" id="favoritesGrid">
+        <!-- Favorites loaded by JS -->
+      </div>
+    </div>
+
+    <!-- Profile Section -->
+    <div id="profileSection" class="section-content">
+      <h3 class="mb-4">Mi Perfil</h3>
+      <div class="row">
+        <div class="col-lg-4">
+          <div class="card p-4 text-center">
+            <div
+              class="user-avatar mx-auto mb-3"
+              style="width: 80px; height: 80px; font-size: 1.5rem"
+            >
+              JD
+            </div>
+            <h5>Juan Díaz</h5>
+            <p class="text-muted">Cliente Premium</p>
+            <div class="d-grid gap-2">
+              <button class="btn btn-outline-primary">Editar Perfil</button>
+              <button class="btn btn-outline-secondary">
+                Cambiar Contraseña
+              </button>
+            </div>
+          </div>
+          <div class="card p-4 mt-4">
+            <h5 class="mb-3">Información de Contacto</h5>
+            <p><i class="fas fa-envelope me-2"></i>juan.diaz@email.com</p>
+            <p><i class="fas fa-phone me-2"></i>+34 612 345 678</p>
+            <p>
+              <i class="fas fa-map-marker-alt me-2"></i>Calle Principal 123,
+              Madrid
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="card p-4">
+            <h5 class="mb-3">Preferencias</h5>
+            <div class="mb-3">
+              <label class="form-label">Notificaciones por email</label>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" checked />
+                <label class="form-check-label"
+                  >Recibir ofertas y promociones</label
+                >
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" checked />
+                <label class="form-check-label"
+                  >Notificaciones de estado de pedidos</label
+                >
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" />
+                <label class="form-check-label"
+                  >Recordatorios de reservas</label
+                >
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Preferencias alimentarias</label>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" />
+                <label class="form-check-label">Vegetariano</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" />
+                <label class="form-check-label">Vegano</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" />
+                <label class="form-check-label">Sin gluten</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" />
+                <label class="form-check-label">Sin lactosa</label>
+              </div>
+            </div>
+            <button class="btn btn-primary">Guardar Cambios</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Offcanvas (Removed but kept for reference) -->
+    <!-- <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">...</div> -->
+
+    <!-- Reserve Modal -->
+    <div class="modal fade" id="reserveModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Reservar Mesa</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="reserveForm">
+              <div class="mb-3">
+                <label class="form-label">Fecha y hora</label>
+                <input type="datetime-local" class="form-control" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Número de personas</label>
+                <select class="form-select" required>
+                  <option value="1">1 persona</option>
+                  <option value="2" selected>2 personas</option>
+                  <option value="3">3 personas</option>
+                  <option value="4">4 personas</option>
+                  <option value="5">5 personas</option>
+                  <option value="6">6 personas</option>
+                  <option value="7">7 personas</option>
+                  <option value="8">8 personas</option>
+                  <option value="9">Más de 8 personas</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Comentarios adicionales</label>
+                <textarea
+                  class="form-control"
+                  rows="3"
+                  placeholder="Alergias, preferencias, etc."
+                ></textarea>
+              </div>
+              <div class="d-grid">
+                <button type="submit" class="btn btn-primary">
+                  Confirmar Reserva
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="productModalTitle">
+              Detalles del Producto
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-6">
+                <img
+                  id="productModalImage"
+                  src=""
+                  class="img-fluid rounded"
+                  alt=""
+                  style="max-height: 250px; object-fit: cover"
+                />
+              </div>
+              <div class="col-md-6">
+                <span class="category" id="productModalCategory"
+                  >Categoría</span
+                >
+                <h4 id="productModalName" class="my-2">Nombre del Producto</h4>
+                <p id="productModalDescription" class="text-muted">
+                  Descripción del producto
+                </p>
+                <div
+                  class="d-flex justify-content-between align-items-center mb-3"
+                >
+                  <span class="price fs-4" id="productModalPrice">$0.00</span>
+                  <div class="input-group w-50">
+                    <button
+                      class="btn btn-outline-secondary"
+                      type="button"
+                      id="decreaseQty"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      class="form-control text-center"
+                      value="1"
+                      min="1"
+                      id="productQty"
+                    />
+                    <button
+                      class="btn btn-outline-secondary"
+                      type="button"
+                      id="increaseQty"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+                <button class="btn btn-primary w-100 mb-2" id="addToCartModal">
+                  <i class="fas fa-cart-plus me-2"></i>Añadir al Carrito
+                </button>
+                <button
+                  class="btn btn-outline-primary w-100"
+                  id="addToFavorites"
+                >
+                  <i class="fas fa-heart me-2"></i>Añadir a Favoritos
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart FAB -->
+    <a href="Tienda.html" class="cart-fab">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+   <script src="scrip.js"></script>
+  </body>
+</html>
